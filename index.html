@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Mohammed Ahmed Mohammed Al-Mqtai — Flutter & Web Developer and third-year Information Technology student at Al-Razi University.">
+  <meta name="author" content="Mohammed Ahmed Mohammed Al-Mqtai">
+  <title>Mohammed Al-Mqtai | Flutter &amp; Web Developer</title>
+
+  <!-- Google Fonts: Inter, Plus Jakarta Sans, JetBrains Mono & Cairo (for Arabic script) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Prevent theme and language flash before CSS renders (Defaults: dark + en) -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('portfolio-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+
+        var savedLang = localStorage.getItem('portfolio-lang');
+        if (savedLang === 'ar' || savedLang === 'en') {
+          document.documentElement.setAttribute('lang', savedLang);
+          document.documentElement.setAttribute('dir', savedLang === 'ar' ? 'rtl' : 'ltr');
+        } else {
+          document.documentElement.setAttribute('lang', 'en');
+          document.documentElement.setAttribute('dir', 'ltr');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.setAttribute('lang', 'en');
+        document.documentElement.setAttribute('dir', 'ltr');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#home" data-i18n="skip_link">Skip to main content</a>
+
+  <!-- =========================================================
+       1. NAVIGATION BAR
+       ========================================================= -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-logo" aria-label="Mohammed Al-Mqtai — Home" data-i18n-aria="brand_aria">
+        <span class="brand-mark" aria-hidden="true">MA</span>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brand_name">Mohammed Al-Mqtai</span>
+          <span class="brand-role" data-i18n="brand_role">Flutter &amp; Web Dev</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active" data-i18n="nav_home">Home</a></li>
+          <li><a href="#about" class="nav-link" data-i18n="nav_about">About</a></li>
+          <li><a href="#skills" class="nav-link" data-i18n="nav_skills">Skills</a></li>
+          <li><a href="#projects" class="nav-link" data-i18n="nav_projects">Projects</a></li>
+          <li><a href="#journey" class="nav-link" data-i18n="nav_journey">Journey</a></li>
+          <li><a href="#services" class="nav-link" data-i18n="nav_services">Services</a></li>
+          <li><a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="lang-toggle"
+          id="lang-toggle"
+          aria-label="Switch language to Arabic"
+          title="Switch language (EN / AR)"
+        >
+          <span class="lang-option" data-lang-opt="en">EN</span>
+          <span class="lang-divider" aria-hidden="true">/</span>
+          <span class="lang-option" data-lang-opt="ar">AR</span>
+        </button>
+
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to light mode"
+          aria-pressed="false"
+          title="Toggle color theme"
+        >
+          <!-- Sun icon (shown in dark mode to switch to light) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode to switch to dark) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="mobile-menu-toggle"
+          id="mobile-menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <nav aria-label="Mobile Navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="#home" class="mobile-nav-link" data-i18n="nav_home">Home</a></li>
+          <li><a href="#about" class="mobile-nav-link" data-i18n="nav_about">About</a></li>
+          <li><a href="#skills" class="mobile-nav-link" data-i18n="nav_skills">Skills</a></li>
+          <li><a href="#projects" class="mobile-nav-link" data-i18n="nav_projects">Projects</a></li>
+          <li><a href="#journey" class="mobile-nav-link" data-i18n="nav_journey">Journey</a></li>
+          <li><a href="#services" class="mobile-nav-link" data-i18n="nav_services">Services</a></li>
+          <li><a href="#contact" class="mobile-nav-link" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. HERO SECTION
+         ========================================================= -->
+    <section id="home" class="hero-section">
+      <div class="hero-glow hero-glow-primary" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-secondary" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_badge">IT Student &bull; Al-Razi University (2024 &ndash; Present)</span>
+          </div>
+
+          <h1 class="hero-title" data-i18n-html="hero_title">
+            Mohammed Ahmed<br>
+            <span class="gradient-text">Mohammed Al-Mqtai</span>
+          </h1>
+
+          <p class="hero-arabic" data-i18n="hero_alt_name">محمد أحمد محمد المقطعي</p>
+
+          <p class="hero-subtitle" data-i18n-html="hero_subtitle">
+            Flutter &amp; Web Developer <span class="divider-pipe" aria-hidden="true">|</span> Information Technology Student
+          </p>
+
+          <p class="hero-description" data-i18n="hero_description">
+            I am an Information Technology student and aspiring software developer passionate about building mobile and web applications using modern technologies. My primary interests include Flutter application development, web development, database management, and crafting practical software solutions that address real-world challenges &mdash; combining technical knowledge with communication, problem-solving, creativity, and an entrepreneurial mindset.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span data-i18n="hero_cta_projects">View Projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <span data-i18n="hero_cta_contact">Contact Me</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="highlight-item">
+              <span class="highlight-label" data-i18n="hero_hl1_label">Primary Focus</span>
+              <span class="highlight-value" data-i18n="hero_hl1_val">Flutter &amp; Web Apps</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-label" data-i18n="hero_hl2_label">Academic Level</span>
+              <span class="highlight-value" data-i18n="hero_hl2_val">Third-Year IT Student</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-label" data-i18n="hero_hl3_label">Core Stack</span>
+              <span class="highlight-value" data-i18n="hero_hl3_val">Dart, PHP, SQL, MySQL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Developer Profile Visual Card -->
+        <div class="hero-visual reveal" data-delay="120">
+          <div class="code-window" dir="ltr" aria-label="Developer profile summary">
+            <div class="code-window-header">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <span class="window-filename">developer_profile.dart</span>
+            </div>
+            <pre class="code-body"><code><span class="tok-kw">class</span> <span class="tok-type">Developer</span> {
+  <span class="tok-kw">final</span> <span class="tok-type">String</span> name = <span class="tok-str">'Mohammed Al-Mqtai'</span>;
+  <span class="tok-kw">final</span> <span class="tok-type">String</span> role = <span class="tok-str">'Flutter &amp; Web Developer'</span>;
+  <span class="tok-kw">final</span> <span class="tok-type">String</span> university = <span class="tok-str">'Al-Razi University'</span>;
+  <span class="tok-kw">final</span> <span class="tok-type">String</span> year = <span class="tok-str">'3rd Year IT (2024 - Present)'</span>;
+
+  <span class="tok-kw">final</span> <span class="tok-type">List</span>&lt;<span class="tok-type">String</span>&gt; focus = [
+    <span class="tok-str">'Mobile Applications (Flutter)'</span>,
+    <span class="tok-str">'Web Platforms (HTML, CSS, PHP)'</span>,
+    <span class="tok-str">'Database Systems (SQL / MySQL)'</span>,
+    <span class="tok-str">'Administrative Software'</span>,
+  ];
+
+  <span class="tok-type">String</span> <span class="tok-fn">goal</span>() =&gt; <span class="tok-str">'Practical software &amp; impact'</span>;
+}</code></pre>
+            <div class="code-window-footer">
+              <span class="chip-mono">Dart / Flutter</span>
+              <span class="chip-mono">HTML / CSS / PHP</span>
+              <span class="chip-mono">SQL / MySQL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. ABOUT ME SECTION
+         ========================================================= -->
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="about_eyebrow">About Me</span>
+          <h2 class="section-title" data-i18n="about_title">Building Practical Solutions Through Code &amp; Curiosity</h2>
+        </div>
+
+        <div class="about-grid">
+          <!-- Profile Photo Frame -->
+          <div class="about-media reveal">
+            <div class="profile-frame">
+              <div class="profile-photo-wrap">
+                <img
+                  src="images/profile.jpg"
+                  alt="Mohammed Ahmed Mohammed Al-Mqtai"
+                  data-i18n-alt="profile_photo_alt"
+                  class="profile-photo"
+                  loading="lazy"
+                >
+              </div>
+
+              <div class="profile-badge-card">
+                <div class="badge-row">
+                  <span class="badge-key" data-i18n="badge_name_key">Name</span>
+                  <span class="badge-val" data-i18n="badge_name_val">Mohammed Al-Mqtai</span>
+                </div>
+                <div class="badge-row">
+                  <span class="badge-key" data-i18n="badge_field_key">Field</span>
+                  <span class="badge-val" data-i18n="badge_field_val">Information Technology</span>
+                </div>
+                <div class="badge-row">
+                  <span class="badge-key" data-i18n="badge_uni_key">University</span>
+                  <span class="badge-val" data-i18n="badge_uni_val">Al-Razi University</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- About Content -->
+          <div class="about-content reveal" data-delay="100">
+            <p class="about-lead" data-i18n-html="about_lead">
+              I am an Information Technology student at <strong>Al-Razi University</strong>, currently in my third academic year, with a strong passion for software development &mdash; particularly mobile application development using <strong>Flutter</strong> and modern web technologies.
+            </p>
+
+            <p data-i18n-html="about_p1">
+              My technical foundation spans <strong>Dart</strong>, <strong>Python fundamentals</strong>, <strong>Java OOP</strong>, <strong>C++</strong>, <strong>HTML</strong>, <strong>CSS</strong>, <strong>PHP</strong>, and <strong>SQL</strong>. I enjoy turning concepts into structured mobile applications, web platforms, administrative systems, and database-driven solutions.
+            </p>
+
+            <p data-i18n="about_p2">
+              Beyond writing code, I bring strong communication, persuasion, negotiation, customer relationship, and problem-solving skills. I am continuously improving both my technical and professional abilities, driven by a strong interest in combining software development, business thinking, and technology entrepreneurship.
+            </p>
+
+            <div class="about-pillars">
+              <div class="pillar-card">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
+                    <path d="M12 18h.01"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3 data-i18n="pillar1_title">Mobile &amp; Web Focus</h3>
+                  <p data-i18n="pillar1_desc">Crafting responsive interfaces and multi-screen apps with Flutter, HTML, CSS, and PHP.</p>
+                </div>
+              </div>
+
+              <div class="pillar-card">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                    <path d="M3 5v14a9 3 0 0 0 18 0V5"></path>
+                    <path d="M3 12a9 3 0 0 0 18 0"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3 data-i18n="pillar2_title">Data &amp; Systems</h3>
+                  <p data-i18n="pillar2_desc">Designing organized database-driven workflows and practical administrative software.</p>
+                </div>
+              </div>
+
+              <div class="pillar-card">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3 data-i18n="pillar3_title">Communication &amp; Vision</h3>
+                  <p data-i18n="pillar3_desc">Bridging software engineering with negotiation, customer care, and entrepreneurial thinking.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. SKILLS SECTION
+         ========================================================= -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="skills_eyebrow">Technical &amp; Professional Skills</span>
+          <h2 class="section-title" data-i18n="skills_title">Tools, Technologies &amp; Core Strengths</h2>
+          <p class="section-subtitle" data-i18n="skills_subtitle">
+            An organized overview of the programming languages, frameworks, tools, and interpersonal skills I actively develop and apply.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- 1. Programming Languages -->
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <h3 data-i18n="skill_cat_1">Programming Languages</h3>
+            </div>
+            <ul class="skill-tags">
+              <li class="skill-tag" data-i18n="sk_dart">Dart</li>
+              <li class="skill-tag" data-i18n="sk_python">Python (Fundamentals)</li>
+              <li class="skill-tag" data-i18n="sk_java">Java (Object-Oriented Programming)</li>
+              <li class="skill-tag" data-i18n="sk_cpp">C++</li>
+              <li class="skill-tag" data-i18n="sk_html5">HTML5</li>
+              <li class="skill-tag" data-i18n="sk_css3">CSS3</li>
+              <li class="skill-tag" data-i18n="sk_php">PHP</li>
+              <li class="skill-tag" data-i18n="sk_sql">SQL</li>
+            </ul>
+          </article>
+
+          <!-- 2. Mobile Development -->
+          <article class="skill-card reveal" data-delay="60">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
+                  <path d="M12 18h.01"></path>
+                </svg>
+              </div>
+              <h3 data-i18n="skill_cat_2">Mobile Development</h3>
+            </div>
+            <ul class="skill-tags">
+              <li class="skill-tag" data-i18n="sk_flutter">Flutter</li>
+              <li class="skill-tag" data-i18n="sk_mobile_ui">Mobile UI Development</li>
+              <li class="skill-tag" data-i18n="sk_multi_screen">Multi-Screen Application Development</li>
+              <li class="skill-tag" data-i18n="sk_app_nav">Application Navigation</li>
+              <li class="skill-tag" data-i18n="sk_auth_ui">Login and Authentication Interfaces</li>
+              <li class="skill-tag" data-i18n="sk_android">Android Application Development</li>
+            </ul>
+          </article>
+
+          <!-- 3. Web Development -->
+          <article class="skill-card reveal" data-delay="120">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                  <path d="M2 12h20"></path>
+                </svg>
+              </div>
+              <h3 data-i18n="skill_cat_3">Web Development</h3>
+            </div>
+            <ul class="skill-tags">
+              <li class="skill-tag" data-i18n="sk_html">HTML</li>
+              <li class="skill-tag" data-i18n="sk_css">CSS</li>
+              <li class="skill-tag" data-i18n="sk_php">PHP</li>
+              <li class="skill-tag" data-i18n="sk_frontend">Frontend Development</li>
+              <li class="skill-tag" data-i18n="sk_backend_fund">Backend Development Fundamentals</li>
+            </ul>
+          </article>
+
+          <!-- 4. Database Management -->
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M3 5v14a9 3 0 0 0 18 0V5"></path>
+                  <path d="M3 12a9 3 0 0 0 18 0"></path>
+                </svg>
+              </div>
+              <h3 data-i18n="skill_cat_4">Database Management</h3>
+            </div>
+            <ul class="skill-tags">
+              <li class="skill-tag" data-i18n="sk_sql">SQL</li>
+              <li class="skill-tag" data-i18n="sk_mysql">MySQL</li>
+              <li class="skill-tag" data-i18n="sk_db_fund">Database Fundamentals</li>
+              <li class="skill-tag" data-i18n="sk_data_mgmt">Data Management</li>
+            </ul>
+          </article>
+
+          <!-- 5. Development Tools -->
+          <article class="skill-card reveal" data-delay="60">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                </svg>
+              </div>
+              <h3 data-i18n="skill_cat_5">Development Tools</h3>
+            </div>
+            <ul class="skill-tags">
+              <li class="skill-tag" data-i18n="sk_vscode">Visual Studio Code (VS Code)</li>
+              <li class="skill-tag" data-i18n="sk_android_studio">Android Studio</li>
+            </ul>
+          </article>
+
+          <!-- 6. Soft Skills -->
+          <article class="skill-card reveal" data-delay="120">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                </svg>
+              </div>
+              <h3 data-i18n="skill_cat_6">Soft Skills</h3>
+            </div>
+            <ul class="skill-tags">
+              <li class="skill-tag" data-i18n="sk_comm">Effective Communication</li>
+              <li class="skill-tag" data-i18n="sk_persuasion">Persuasion and Negotiation</li>
+              <li class="skill-tag" data-i18n="sk_crm">Customer Relationship Management</li>
+              <li class="skill-tag" data-i18n="sk_problem">Problem-Solving</li>
+              <li class="skill-tag" data-i18n="sk_teamwork">Teamwork</li>
+              <li class="skill-tag" data-i18n="sk_creative">Creative Thinking</li>
+              <li class="skill-tag" data-i18n="sk_fast_learn">Fast Learning</li>
+              <li class="skill-tag" data-i18n="sk_presentation">Presentation Skills</li>
+              <li class="skill-tag" data-i18n="sk_marketing">Marketing Skills</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. PROJECTS SECTION
+         NOTE FOR FUTURE UPDATES:
+         To add a live repository or demo URL to any project,
+         replace href="#projects" on the "View Project" link with your URL
+         and remove the data-project-modal attribute if you want direct navigation.
+         ========================================================= -->
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="projects_eyebrow">Projects &amp; Direction</span>
+          <h2 class="section-title" data-i18n="projects_title">Featured Software Concepts &amp; Builds</h2>
+          <p class="section-subtitle" data-i18n="projects_subtitle">
+            Projects representing my core development focus across administrative systems, Flutter mobile apps, web platforms, and database management.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- PROJECT 1: School Management System -->
+          <article class="project-card reveal">
+            <div class="project-preview preview-school" aria-hidden="true">
+              <div class="preview-ui">
+                <div class="preview-topbar">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="preview-layout">
+                  <div class="preview-sidebar">
+                    <div class="bar-line w-80"></div>
+                    <div class="bar-line w-60"></div>
+                    <div class="bar-line w-70"></div>
+                  </div>
+                  <div class="preview-main">
+                    <div class="preview-stat-row">
+                      <div class="mini-stat"></div>
+                      <div class="mini-stat"></div>
+                      <div class="mini-stat"></div>
+                    </div>
+                    <div class="preview-table">
+                      <div class="bar-line w-100"></div>
+                      <div class="bar-line w-90"></div>
+                      <div class="bar-line w-80"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="project-status-pill" data-i18n="proj1_pill">Project Concept / In Development</span>
+            </div>
+
+            <div class="project-body">
+              <span class="project-category" data-i18n="proj1_cat">Full-Scale Administrative Software</span>
+              <h3 class="project-title" data-i18n="proj1_title">School Management System</h3>
+              <p class="project-description" data-i18n="proj1_desc">
+                A comprehensive school management system designed to streamline academic and administrative operations, including student management, teacher management, attendance, grades, and institutional administration.
+              </p>
+
+              <ul class="tech-badges" aria-label="Technologies used">
+                <li>Flutter</li>
+                <li>Python</li>
+                <li>SQL</li>
+              </ul>
+
+              <div class="project-footer">
+                <a
+                  href="#projects"
+                  class="btn btn-outline project-view-btn"
+                  data-project-modal="school-management"
+                >
+                  <span data-i18n="view_project_btn">View Project</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: Flutter Mobile Applications -->
+          <article class="project-card reveal" data-delay="80">
+            <div class="project-preview preview-mobile" aria-hidden="true">
+              <div class="preview-phones">
+                <div class="phone-mockup">
+                  <div class="phone-notch"></div>
+                  <div class="phone-card"></div>
+                  <div class="bar-line w-80"></div>
+                  <div class="bar-line w-60"></div>
+                </div>
+                <div class="phone-mockup phone-elevated">
+                  <div class="phone-notch"></div>
+                  <div class="phone-header-box"></div>
+                  <div class="phone-grid">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+              </div>
+              <span class="project-status-pill" data-i18n="proj2_pill">Practice &amp; Ongoing Builds</span>
+            </div>
+
+            <div class="project-body">
+              <span class="project-category" data-i18n="proj2_cat">Mobile Development</span>
+              <h3 class="project-title" data-i18n="proj2_title">Flutter Mobile Applications</h3>
+              <p class="project-description" data-i18n="proj2_desc">
+                Modern Android applications focused on intuitive user interfaces, smooth navigation, and practical functionality &mdash; including multi-screen flows and clean authentication screens.
+              </p>
+
+              <ul class="tech-badges" aria-label="Technologies used">
+                <li>Flutter</li>
+                <li>Dart</li>
+              </ul>
+
+              <div class="project-footer">
+                <a
+                  href="#projects"
+                  class="btn btn-outline project-view-btn"
+                  data-project-modal="flutter-apps"
+                >
+                  <span data-i18n="view_project_btn">View Project</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 3: Web Development Projects -->
+          <article class="project-card reveal">
+            <div class="project-preview preview-web" aria-hidden="true">
+              <div class="preview-ui">
+                <div class="preview-topbar">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="web-hero-box">
+                  <div class="bar-line w-60"></div>
+                  <div class="bar-line w-80"></div>
+                </div>
+                <div class="web-cards-row">
+                  <div class="web-mini-card"></div>
+                  <div class="web-mini-card"></div>
+                  <div class="web-mini-card"></div>
+                </div>
+              </div>
+              <span class="project-status-pill" data-i18n="proj3_pill">Academic &amp; Personal Builds</span>
+            </div>
+
+            <div class="project-body">
+              <span class="project-category" data-i18n="proj3_cat">Web Development</span>
+              <h3 class="project-title" data-i18n="proj3_title">Web Development Projects</h3>
+              <p class="project-description" data-i18n="proj3_desc">
+                Responsive websites and web-based solutions designed with clean interfaces, structured layouts, and modern web technologies connected to backend fundamentals.
+              </p>
+
+              <ul class="tech-badges" aria-label="Technologies used">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>PHP</li>
+                <li>MySQL</li>
+              </ul>
+
+              <div class="project-footer">
+                <a
+                  href="#projects"
+                  class="btn btn-outline project-view-btn"
+                  data-project-modal="web-projects"
+                >
+                  <span data-i18n="view_project_btn">View Project</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 4: Database Management Solutions -->
+          <article class="project-card reveal" data-delay="80">
+            <div class="project-preview preview-db" aria-hidden="true">
+              <div class="db-diagram">
+                <div class="db-node">
+                  <div class="db-node-head"></div>
+                  <div class="bar-line w-80"></div>
+                  <div class="bar-line w-60"></div>
+                </div>
+                <div class="db-connector"></div>
+                <div class="db-node">
+                  <div class="db-node-head"></div>
+                  <div class="bar-line w-80"></div>
+                  <div class="bar-line w-70"></div>
+                </div>
+              </div>
+              <span class="project-status-pill" data-i18n="proj4_pill">Data Architecture &amp; Practice</span>
+            </div>
+
+            <div class="project-body">
+              <span class="project-category" data-i18n="proj4_cat">Database Development</span>
+              <h3 class="project-title" data-i18n="proj4_title">Database Management Solutions</h3>
+              <p class="project-description" data-i18n="proj4_desc">
+                Database-driven solutions designed to organize information, manage records, and support efficient data operations through structured relational schemas.
+              </p>
+
+              <ul class="tech-badges" aria-label="Technologies used">
+                <li>SQL</li>
+                <li>MySQL</li>
+                <li>PHP</li>
+              </ul>
+
+              <div class="project-footer">
+                <a
+                  href="#projects"
+                  class="btn btn-outline project-view-btn"
+                  data-project-modal="db-solutions"
+                >
+                  <span data-i18n="view_project_btn">View Project</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. LEARNING JOURNEY & DEVELOPMENT SECTION
+         ========================================================= -->
+    <section id="journey" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="journey_eyebrow">Academic &amp; Technical Progression</span>
+          <h2 class="section-title" data-i18n="journey_title">Learning Journey &amp; Development</h2>
+          <p class="section-subtitle" data-i18n="journey_subtitle">
+            Key milestones in my academic studies and self-driven software development growth.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <!-- Stage 1 -->
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true">
+              <span>01</span>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-meta">
+                <span class="timeline-badge" data-i18n="j1_badge">2024 &ndash; Present</span>
+                <span class="timeline-sub" data-i18n="j1_sub">Al-Razi University</span>
+              </div>
+              <h3 data-i18n="j1_title">Academic Foundation</h3>
+              <p data-i18n="j1_desc">
+                Studying Information Technology and developing foundational knowledge in programming, databases, computer systems, and software development.
+              </p>
+            </div>
+          </article>
+
+          <!-- Stage 2 -->
+          <article class="timeline-item reveal" data-delay="60">
+            <div class="timeline-marker" aria-hidden="true">
+              <span>02</span>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-meta">
+                <span class="timeline-badge" data-i18n="journey_focus_badge">Focus</span>
+                <span class="timeline-sub" data-i18n="j2_sub">Flutter &amp; Dart</span>
+              </div>
+              <h3 data-i18n="j2_title">Mobile Application Development</h3>
+              <p data-i18n="j2_desc">
+                Developing skills in Flutter, mobile UI design, application navigation, and Android application development.
+              </p>
+            </div>
+          </article>
+
+          <!-- Stage 3 -->
+          <article class="timeline-item reveal" data-delay="120">
+            <div class="timeline-marker" aria-hidden="true">
+              <span>03</span>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-meta">
+                <span class="timeline-badge" data-i18n="journey_focus_badge">Focus</span>
+                <span class="timeline-sub" data-i18n="j3_sub">Frontend &amp; Backend Fundamentals</span>
+              </div>
+              <h3 data-i18n="j3_title">Web Development</h3>
+              <p data-i18n="j3_desc">
+                Learning and practicing HTML, CSS, PHP, and MySQL to build responsive websites and database-driven applications.
+              </p>
+            </div>
+          </article>
+
+          <!-- Stage 4 -->
+          <article class="timeline-item reveal" data-delay="180">
+            <div class="timeline-marker" aria-hidden="true">
+              <span>04</span>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-meta">
+                <span class="timeline-badge" data-i18n="journey_focus_badge">Focus</span>
+                <span class="timeline-sub" data-i18n="j4_sub">Software Engineering &amp; Modern Technologies</span>
+              </div>
+              <h3 data-i18n="j4_title">Continuous Technical Growth</h3>
+              <p data-i18n="j4_desc">
+                Expanding technical knowledge, exploring modern development practices, and working toward building integrated software solutions.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. SERVICES SECTION
+         ========================================================= -->
+    <section id="services" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="services_eyebrow">What I Build</span>
+          <h2 class="section-title" data-i18n="services_title">Development Services &amp; Capabilities</h2>
+          <p class="section-subtitle" data-i18n="services_subtitle">
+            Areas where I apply my academic training and practical skills to deliver clean, functional digital solutions.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
+                <path d="M12 18h.01"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="srv1_title">Mobile Application Development</h3>
+            <p data-i18n="srv1_desc">
+              Building modern Android applications using Flutter, with responsive interfaces and smooth user experiences.
+            </p>
+          </article>
+
+          <article class="service-card reveal" data-delay="60">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+                <line x1="8" x2="16" y1="21" y2="21"></line>
+                <line x1="12" x2="12" y1="17" y2="21"></line>
+              </svg>
+            </div>
+            <h3 data-i18n="srv2_title">Web Development</h3>
+            <p data-i18n="srv2_desc">
+              Designing and developing responsive websites using HTML, CSS, PHP, and modern web technologies.
+            </p>
+          </article>
+
+          <article class="service-card reveal" data-delay="120">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M3 5v14a9 3 0 0 0 18 0V5"></path>
+                <path d="M3 12a9 3 0 0 0 18 0"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="srv3_title">Database Solutions</h3>
+            <p data-i18n="srv3_desc">
+              Building and managing structured databases using SQL and MySQL to organize and manage application data.
+            </p>
+          </article>
+
+          <article class="service-card reveal" data-delay="180">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"></path>
+                <rect width="4" height="7" x="7" y="10" rx="1"></rect>
+                <rect width="4" height="12" x="15" y="5" rx="1"></rect>
+              </svg>
+            </div>
+            <h3 data-i18n="srv4_title">Administrative System Development</h3>
+            <p data-i18n="srv4_desc">
+              Developing practical software solutions for schools, institutions, and businesses to improve administrative workflows and information management.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. CAREER OBJECTIVE SECTION
+         ========================================================= -->
+    <section id="objective" class="section">
+      <div class="container">
+        <div class="objective-banner reveal">
+          <div class="objective-content">
+            <span class="section-eyebrow" data-i18n="obj_eyebrow">Career Objective</span>
+            <h2 class="section-title" data-i18n="obj_title">Vision &amp; Long-Term Direction</h2>
+            <p class="objective-lead" data-i18n="obj_lead">
+              My goal is to become a professional software developer specializing in mobile and web application development.
+            </p>
+            <p data-i18n-html="obj_p1">
+              I aim to advance toward <strong>Full Stack Development</strong>, gain practical experience through real-world projects, and collaborate with international technology companies. Alongside my engineering path, I am deeply interested in <strong>technology entrepreneurship</strong> and aspire to establish my own technology business in the future.
+            </p>
+            <p data-i18n="obj_p2">
+              My long-term vision is to combine software engineering, innovation, and business development to create valuable digital products and practical solutions that make a positive impact.
+            </p>
+          </div>
+
+          <div class="objective-pillars">
+            <div class="obj-item">
+              <span class="obj-num">01</span>
+              <div>
+                <h3 data-i18n="obj_item1_title">Full Stack Mastery</h3>
+                <p data-i18n="obj_item1_desc">Connecting mobile, frontend, backend, and database layers seamlessly.</p>
+              </div>
+            </div>
+            <div class="obj-item">
+              <span class="obj-num">02</span>
+              <div>
+                <h3 data-i18n="obj_item2_title">Global Engineering</h3>
+                <p data-i18n="obj_item2_desc">Building real-world products and contributing to international tech teams.</p>
+              </div>
+            </div>
+            <div class="obj-item">
+              <span class="obj-num">03</span>
+              <div>
+                <h3 data-i18n="obj_item3_title">Tech Entrepreneurship</h3>
+                <p data-i18n="obj_item3_desc">Transforming practical software ideas into sustainable digital businesses.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         9. EDUCATION & LANGUAGES SECTION
+         ========================================================= -->
+    <section id="education" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="edu_eyebrow">Academic Background</span>
+          <h2 class="section-title" data-i18n="edu_title">Education &amp; Languages</h2>
+        </div>
+
+        <div class="edu-lang-grid">
+          <article class="info-panel reveal">
+            <div class="panel-header">
+              <div class="panel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </div>
+              <h3 data-i18n="edu_panel_title">Education</h3>
+            </div>
+
+            <dl class="detail-list">
+              <div class="detail-row">
+                <dt data-i18n="edu_uni_dt">University</dt>
+                <dd data-i18n="edu_uni_dd">Al-Razi University</dd>
+              </div>
+              <div class="detail-row">
+                <dt data-i18n="edu_major_dt">Major</dt>
+                <dd data-i18n="edu_major_dd">Information Technology</dd>
+              </div>
+              <div class="detail-row">
+                <dt data-i18n="edu_level_dt">Academic Level</dt>
+                <dd data-i18n="edu_level_dd">Third-Year Student</dd>
+              </div>
+              <div class="detail-row">
+                <dt data-i18n="edu_period_dt">Study Period</dt>
+                <dd data-i18n="edu_period_dd">2024 &ndash; Present</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="info-panel reveal" data-delay="80">
+            <div class="panel-header">
+              <div class="panel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m5 8 6 6"></path>
+                  <path d="m4 14 6-6 2-3"></path>
+                  <path d="M2 5h12"></path>
+                  <path d="M7 2h1"></path>
+                  <path d="m22 22-5-10-5 10"></path>
+                  <path d="M14 18h6"></path>
+                </svg>
+              </div>
+              <h3 data-i18n="lang_panel_title">Languages</h3>
+            </div>
+
+            <div class="language-cards">
+              <div class="language-item">
+                <div>
+                  <h4 data-i18n="lang_ar_title">Arabic</h4>
+                  <p data-i18n="lang_ar_desc">Primary &amp; academic communication</p>
+                </div>
+                <span class="lang-level" data-i18n="lang_ar_level">Native</span>
+              </div>
+
+              <div class="language-item">
+                <div>
+                  <h4 data-i18n="lang_en_title">English</h4>
+                  <p data-i18n="lang_en_desc">Technical documentation &amp; development</p>
+                </div>
+                <span class="lang-level" data-i18n="lang_en_level">Intermediate</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         10. FUTURE LEARNING & INTERESTS SECTION
+         ========================================================= -->
+    <section id="interests" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="int_eyebrow">Continuous Exploration</span>
+          <h2 class="section-title" data-i18n="int_title">Future Learning &amp; Technical Interests</h2>
+          <p class="section-subtitle" data-i18n="int_subtitle">
+            Technologies and domains I am actively exploring to expand my engineering breadth.
+          </p>
+        </div>
+
+        <ul class="interests-grid reveal" aria-label="Future learning topics">
+          <li class="interest-pill">
+            <span class="interest-dot" aria-hidden="true"></span>
+            <span data-i18n="int_ai">Artificial Intelligence (AI)</span>
+          </li>
+          <li class="interest-pill">
+            <span class="interest-dot" aria-hidden="true"></span>
+            <span data-i18n="int_cyber">Cybersecurity</span>
+          </li>
+          <li class="interest-pill">
+            <span class="interest-dot" aria-hidden="true"></span>
+            <span data-i18n="int_fullstack">Full Stack Development</span>
+          </li>
+          <li class="interest-pill">
+            <span class="interest-dot" aria-hidden="true"></span>
+            <span data-i18n="int_backend">Advanced Backend Development</span>
+          </li>
+          <li class="interest-pill">
+            <span class="interest-dot" aria-hidden="true"></span>
+            <span data-i18n="int_swe">Software Engineering</span>
+          </li>
+          <li class="interest-pill">
+            <span class="interest-dot" aria-hidden="true"></span>
+            <span data-i18n="int_ims">Integrated Management Systems</span>
+          </li>
+          <li class="interest-pill">
+            <span class="interest-dot" aria-hidden="true"></span>
+            <span data-i18n="int_networks">Computer Networks</span>
+          </li>
+          <li class="interest-pill">
+            <span class="interest-dot" aria-hidden="true"></span>
+            <span data-i18n="int_entrepreneurship">Technology Entrepreneurship</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         11. CONTACT SECTION
+         ========================================================= -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="contact_eyebrow">Get In Touch</span>
+          <h2 class="section-title" data-i18n="contact_title">Let&rsquo;s Connect &amp; Collaborate</h2>
+          <p class="section-subtitle" data-i18n="contact_subtitle">
+            Feel free to reach out regarding Flutter projects, web development, academic collaboration, or new opportunities.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Direct Contact & Social Links -->
+          <div class="contact-info-panel reveal">
+            <h3 data-i18n="contact_info_title">Contact Information</h3>
+            <p class="contact-intro" data-i18n="contact_intro">
+              Available for project discussions, learning collaborations, and software development inquiries.
+            </p>
+
+            <div class="contact-methods">
+              <a href="mailto:almqtymhmd9@gmail.com" class="contact-method-card">
+                <div class="method-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </div>
+                <div>
+                  <span class="method-label" data-i18n="contact_email_label">Email</span>
+                  <span class="method-value" dir="ltr">almqtymhmd9@gmail.com</span>
+                </div>
+              </a>
+
+              <a href="tel:733118432" class="contact-method-card">
+                <div class="method-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <span class="method-label" data-i18n="contact_phone_label">Phone</span>
+                  <span class="method-value" dir="ltr">733118432</span>
+                </div>
+              </a>
+            </div>
+
+            <!--
+              SOCIAL MEDIA PLACEHOLDER LINKS:
+              Replace each href="#...-placeholder" below with your actual profile URL when ready.
+            -->
+            <div class="social-block">
+              <h4><span data-i18n="social_heading">Social Profiles</span> <span class="placeholder-note" data-i18n="social_note">(Links to be added)</span></h4>
+              <div class="social-links">
+                <a href="#youtube-placeholder" class="social-link" data-social-placeholder="YouTube" aria-label="YouTube profile placeholder" title="YouTube (Placeholder link — replace with your profile URL)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path>
+                    <path d="m10 15 5-3-5-3v6Z"></path>
+                  </svg>
+                  <span data-i18n="social_youtube">YouTube</span>
+                </a>
+
+                <a href="#linkedin-placeholder" class="social-link" data-social-placeholder="LinkedIn" aria-label="LinkedIn profile placeholder" title="LinkedIn (Placeholder link — replace with your profile URL)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect width="4" height="12" x="2" y="9"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                  <span data-i18n="social_linkedin">LinkedIn</span>
+                </a>
+
+                <a href="#github-placeholder" class="social-link" data-social-placeholder="GitHub" aria-label="GitHub profile placeholder" title="GitHub (Placeholder link — replace with your profile URL)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                    <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                  </svg>
+                  <span data-i18n="social_github">GitHub</span>
+                </a>
+
+                <a href="#facebook-placeholder" class="social-link" data-social-placeholder="Facebook" aria-label="Facebook profile placeholder" title="Facebook (Placeholder link — replace with your profile URL)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                  </svg>
+                  <span data-i18n="social_facebook">Facebook</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- HTML-Only Contact Form -->
+          <form class="contact-form reveal" id="contact-form" data-delay="80" novalidate>
+            <h3 data-i18n="form_heading">Send a Message</h3>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="full-name" data-i18n="form_name_label">Full Name</label>
+                <input
+                  type="text"
+                  id="full-name"
+                  name="fullName"
+                  placeholder="Enter your full name"
+                  data-i18n-placeholder="form_name_ph"
+                  autocomplete="name"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="email-address" data-i18n="form_email_label">Email Address</label>
+                <input
+                  type="email"
+                  id="email-address"
+                  name="email"
+                  placeholder="you@example.com"
+                  data-i18n-placeholder="form_email_ph"
+                  autocomplete="email"
+                  required
+                >
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="subject" data-i18n="form_subject_label">Subject</label>
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                placeholder="Project inquiry, collaboration, or question"
+                data-i18n-placeholder="form_subject_ph"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="message" data-i18n="form_message_label">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="Write your message here..."
+                data-i18n-placeholder="form_message_ph"
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-full">
+                <span data-i18n="form_submit_btn">Send Message</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m22 2-7 20-4-9-9-4Z"></path>
+                  <path d="M22 2 11 13"></path>
+                </svg>
+              </button>
+            </div>
+
+            <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       12. FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-identity">
+        <p class="footer-name" data-i18n="footer_name">Mohammed Ahmed Mohammed Al-Mqtai</p>
+        <p class="footer-title" data-i18n="footer_title">Flutter &amp; Web Developer &bull; Information Technology Student</p>
+      </div>
+
+      <p class="footer-copy" data-i18n-html="footer_copy">
+        &copy; <span id="current-year">2026</span> Mohammed Ahmed Mohammed Al-Mqtai. All rights reserved.
+      </p>
+
+      <a href="#home" class="back-to-top" aria-label="Back to top" data-i18n-aria="back_to_top">
+        <span data-i18n="back_to_top">Back to top</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m18 15-6-6-6 6"></path>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal (for placeholder project previews) -->
+  <div class="modal-backdrop" id="project-modal" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close project details" data-i18n-aria="modal_close_aria">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+
+      <span class="modal-category" id="modal-category"></span>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-status" id="modal-status"></p>
+      <p class="modal-description" id="modal-description"></p>
+
+      <div class="modal-stack">
+        <strong data-i18n="modal_tech_label">Technologies:</strong>
+        <span id="modal-stack"></span>
+      </div>
+
+      <p class="modal-note" data-i18n="modal_note">
+        This entry showcases a project concept / ongoing build. A live repository or demo URL will be linked here once published.
+      </p>
+
+      <div class="modal-actions">
+        <a href="#contact" class="btn btn-primary" id="modal-contact-link" data-i18n="modal_discuss_btn">Discuss This Project</a>
+        <button type="button" class="btn btn-secondary" id="modal-dismiss" data-i18n="modal_close_btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
